@@ -1,47 +1,19 @@
-from fpdf import FPDF
+from flat import Flatmate, Bill
+from reports import PdfReport
 
-class Bill:
-    """
-        Object that contains data about bill
-        Args: amount
-            period
-    """
-
-    def __init__(self, amount, period):
-        self.amount = amount
-        self.period = period
-
-
-class Flatmate:
-    """
-    Creates a flatmate who will share the bill
-    """
-        
-    def __init__(self, name, days_in_house):
-        self.name = name
-        self.days_in_house = days_in_house
-
-    def pays(self, bill, flatmate2):
-        return (self.days_in_house / (self.days_in_house + flatmate2.days_in_house)) * bill.amount
-
-class PdfReport:
-    """Create a pdf report  for the bill"""
-
-    def __init__(self, filename):
-        self.filename = filename
-        
-    def generate(self, flatmate1, flatmate2, bill):
-        pass
 
 def main():
     print("Hello from app-2-flatmates-bill!")
 
-    bill = Bill(amount=120, period="March2021")
-    john = Flatmate(name="John", days_in_house=20)
-    marry = Flatmate(name="Marry", days_in_house=25)
+    bill = Bill(amount=float(input("Enter the bill amount: ")), period=input("Enter the period: "))
+    john = Flatmate(name=input("Enter your name: "), days_in_house=int(input("how many days stayed? ")))
+    marry = Flatmate(name=input("Enter roommate's name: "), days_in_house=int(input("how many days stayed? ")))
 
     print("John pays: ", john.pays(bill, marry))
     print("Marry pays: ", marry.pays(bill, john))
+
+    pdfreport = PdfReport(filename=f"files/{bill.period}.pdf")
+    pdfreport.generate(flatmate1=john, flatmate2=marry, bill=bill)
 
 
 
